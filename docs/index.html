@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hebrew-Claude: עברית ומימין לשמאל ל-claude.ai</title>
+<meta name="claude:search" content="אתר תדמית בעברית לתוסף דפדפן שמסדר את claude.ai לעברית ומימין לשמאל. כולל הדגמה חיה של מצבי הפריסה, הסבר על הפרטיות, הוראות התקנה והורדה ישירה. רקע כחול מלא ופונט תצוגה גבוה.">
+<meta name="description" content="תוסף לדפדפן שהופך את claude.ai לעברית: ממשק מתורגם, פריסה מימין לשמאל, וקוד ואנגלית שנשארים משמאל לימין.">
+<meta property="og:title" content="Hebrew-Claude: עברית ומימין לשמאל ל-claude.ai">
+<meta property="og:description" content="ממשק מתורגם, פריסה מימין לשמאל, וקוד ואנגלית שנשארים משמאל לימין.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #ffffff;
+  --sheet: #ffffff;
+  --ink: #0f1733;
+  --blue: #2346c8;
+  --sky: #bcd4ff;
+  --marker: #ffd23f;
+  --muted: #4e5874;
+  --line: #c9d3e6;
+  --code: #eef2fa;
+  --display: "Karantina", "IBM Plex Sans Hebrew", sans-serif;
+  --body: "IBM Plex Sans Hebrew", "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.7 var(--body);
+}
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(1180px, 100% - 3rem); margin-inline: auto; }
+
+/* ---------- hero ---------- */
+.hero { padding: 3.5rem 0 5.5rem; background: var(--blue); color: #fff; }
+.hero a { color: #fff; }
+.hero :focus-visible { outline-color: var(--marker); }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1rem; margin-bottom: 3rem; }
+.brand img { width: 28px; height: 28px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; align-items: center; }
+h1 {
+  font: 700 clamp(4.5rem, 11vw, 9.5rem)/.82 var(--display);
+  margin: 0 0 1.75rem;
+  letter-spacing: -.01em;
+}
+h1 span { display: block; }
+.lede { font-size: 1.25rem; line-height: 1.6; max-width: 34ch; margin: 0 0 2.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: #fff; color: var(--blue) !important;
+  font: 700 1.05rem/1 var(--body);
+  padding: 1.05rem 1.5rem; border-radius: 999px; text-decoration: none;
+  transition: background-color .15s;
+}
+.btn:hover { background: var(--marker); color: var(--ink) !important; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-quiet { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.fine { margin: 1.25rem 0 0; font-size: .9rem; color: var(--sky); }
+
+/* ---------- live demo ---------- */
+.demo { position: relative; }
+.switch {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center;
+  margin-bottom: 1rem; font-size: .95rem;
+}
+.switch-label { font-weight: 700; }
+.seg { display: inline-flex; background: rgba(255,255,255,.12); border: 1.5px solid #fff; border-radius: 999px; padding: 3px; }
+.seg button {
+  font: 500 .95rem/1 var(--body); color: #fff; background: none; border: 0;
+  padding: .7rem 1rem; border-radius: 999px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: #fff; color: var(--blue); }
+.check { display: inline-flex; gap: .45rem; align-items: center; cursor: pointer; }
+.check input { width: 1.05rem; height: 1.05rem; accent-color: var(--marker); }
+
+.window {
+  background: var(--sheet); color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 12px 12px 0 var(--ink);
+  overflow: hidden;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.window-bar {
+  display: flex; align-items: center; gap: .4rem; direction: ltr;
+  padding: .55rem .8rem; border-bottom: 1.5px solid var(--ink);
+  font: 400 .78rem/1 var(--mono); color: var(--muted);
+}
+.window-bar i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.window-bar span { margin-inline-start: .6rem; }
+.app { display: flex; min-height: 360px; }
+.side {
+  flex: 0 0 31%; padding: 1rem .9rem; background: var(--code);
+  border-inline-end: 1.5px solid var(--ink);
+  display: flex; flex-direction: column; gap: .2rem;
+}
+.side .item { padding: .3rem .5rem; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side .item.new { background: var(--sheet); border: 1.5px solid var(--ink); font-weight: 700; margin-bottom: .6rem; }
+.side .head { color: var(--muted); font-size: .8rem; margin: .7rem .5rem .1rem; }
+.main { flex: 1; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
+.msg-user { align-self: flex-end; background: var(--code); padding: .55rem .85rem; border-radius: 12px; max-width: 85%; }
+.msg { margin: 0; }
+.code {
+  font: 400 .8rem/1.6 var(--mono); background: var(--ink); color: #e9eef7;
+  padding: .7rem .85rem; border-radius: 8px; margin: 0; overflow-x: auto; white-space: pre;
+}
+.code .c { color: #9fb0cf; }
+.tools { display: flex; gap: 1rem; color: var(--muted); font-size: .8rem; }
+.composer { margin-top: auto; border: 1.5px solid var(--ink); border-radius: 10px; padding: .6rem .8rem; color: var(--muted); }
+
+/* the one orchestrated moment: the interface swaps sides */
+.app.flipping .side, .app.flipping .main { transition: transform .55s cubic-bezier(.65, 0, .25, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .app.flipping .side, .app.flipping .main { transition: none; }
+}
+.mode-note { margin: 1.75rem 0 0; color: var(--sky); font-size: .95rem; min-height: 3.2em; max-width: 52ch; }
+
+/* ---------- sections ---------- */
+section { padding: 5rem 0; }
+.band { background: var(--blue); color: #fff; }
+.band a { color: #fff; }
+.band :focus-visible { outline-color: var(--marker); }
+.soft { background: var(--code); }
+h2 { font: 700 clamp(3rem, 6vw, 4.75rem)/.9 var(--display); margin: 0 0 2.5rem; }
+.two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 3rem; }
+
+.facts { margin: 0; display: grid; gap: 2.25rem; }
+.fact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem 2.5rem; align-items: start; }
+.fact dt { font: 700 1.35rem/1.35 var(--body); }
+.fact dd { margin: 0; max-width: 52ch; }
+.fact dd p { margin: 0 0 .7rem; }
+.sample {
+  display: block; background: var(--code); border-inline-start: 5px solid var(--blue);
+  padding: .55rem .9rem; font-size: .95rem; color: var(--ink);
+}
+.sample code, code { font-family: var(--mono); font-size: .88em; }
+
+.privacy { font-size: 1.35rem; line-height: 1.55; max-width: 40ch; margin: 0 0 1.25rem; }
+.privacy-more { max-width: 60ch; color: var(--sky); margin: 0; }
+
+.tabs { display: flex; gap: .5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.tabs button {
+  font: 500 1rem/1 var(--body); color: var(--ink); background: transparent;
+  border: 1.5px solid var(--ink); border-radius: 999px; padding: .7rem 1.2rem; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--sheet); }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 1.35rem; max-width: 62ch; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: baseline; }
+.steps li::before { content: counter(s); font: 700 2.6rem/1 var(--display); color: var(--blue); }
+.steps .tip { display: block; color: var(--muted); font-size: .95rem; margin-top: .25rem; }
+kbd, .ltr { direction: ltr; unicode-bidi: isolate; }
+kbd { font: 500 .88em var(--mono); background: var(--sheet); border: 1px solid var(--line); border-radius: 5px; padding: .05em .35em; }
+.panel[hidden] { display: none; }
+.panel-intro { max-width: 60ch; margin: 0 0 1.75rem; }
+
+.settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 3rem; margin: 0; }
+.settings dt { font-weight: 700; }
+.settings dd { margin: .25rem 0 0; color: var(--muted); }
+
+footer { padding: 3rem 0 4rem; border-top: 1.5px solid var(--ink); font-size: .92rem; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+footer p { margin: 0; }
+
+@media (max-width: 900px) {
+  .hero-grid, .two, .fact { grid-template-columns: 1fr; }
+  .hero-grid { gap: 3rem; }
+  .fact { gap: .6rem; }
+  .settings { grid-template-columns: 1fr; }
+  section { padding: 3.75rem 0; }
+}
+@media (max-width: 520px) {
+  .wrap { width: calc(100% - 2rem); }
+  .side { display: none; }
+  .window { box-shadow: 7px 7px 0 var(--ink); }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="assets/icon.png" alt="" width="28" height="28"> Hebrew-Claude</div>
+    <div class="hero-grid">
+      <div>
+        <h1><span>Claude,</span><span class="dir">מימין לשמאל</span></h1>
+        <p class="lede">תוסף לדפדפן שמסדר את claude.ai לעברית: הממשק מתורגם, הטקסט זורם מימין לשמאל, וקוד ואנגלית נשארים משמאל לימין.</p>
+        <div class="actions">
+          <a class="btn" href="downloads/Hebrew-Claude-extension-0.1.14.zip" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
+            הורדת התוסף
+          </a>
+          <a class="btn-quiet" href="#install">איך מתקינים</a>
+        </div>
+        <p class="fine">גרסה 0.1.14, קובץ ZIP של 66KB, ל-Chrome, ל-Edge ולשאר דפדפני Chromium. חינמי וקוד פתוח (MIT).</p>
+      </div>
+
+      <div class="demo">
+        <div class="switch" role="group" aria-label="הדגמה של מצבי התוסף">
+          <span class="switch-label">פריסה</span>
+          <span class="seg">
+            <button type="button" data-mode="full" aria-pressed="true">מלאה</button>
+            <button type="button" data-mode="text" aria-pressed="false">טקסט בלבד</button>
+            <button type="button" data-mode="off" aria-pressed="false">כבויה</button>
+          </span>
+          <label class="check"><input type="checkbox" id="tr" checked> תרגום הממשק</label>
+        </div>
+
+        <div class="window" aria-label="הדגמה: חלון של claude.ai">
+          <div class="window-bar"><i></i><i></i><i></i><span>claude.ai</span></div>
+          <div class="app" id="app" dir="rtl">
+            <nav class="side">
+              <div class="item new" data-en="New chat" data-he="צ'אט חדש"></div>
+              <div class="item" data-en="Search chats" data-he="חיפוש בצ'אטים"></div>
+              <div class="item" data-en="Projects" data-he="פרויקטים"></div>
+              <div class="item" data-en="Artifacts" data-he="ארטיפקטים"></div>
+              <div class="head" data-en="Recents" data-he="אחרונים"></div>
+              <div class="item">תוכנית שבועית</div>
+              <div class="item">סקריפט לגיבוי</div>
+            </nav>
+            <div class="main">
+              <p class="msg-user t">איך מגבים את התיקייה כל לילה בשתיים?</p>
+              <p class="msg t">אפשר להוסיף שורה ל-crontab. היא מריצה את rsync כל לילה בשעה 02:00:</p>
+              <pre class="code" dir="ltr"><span class="c"># every night at 02:00</span>
+0 2 * * * rsync -a ~/docs /mnt/backup</pre>
+              <p class="msg t">אחרי השמירה, בדקו עם crontab -l שהשורה נוספה.</p>
+              <div class="tools"><span data-en="Copy" data-he="העתק"></span><span data-en="Retry" data-he="נסה שוב"></span><span data-en="Edit" data-he="ערוך"></span></div>
+              <div class="composer" data-en="Reply to Claude…" data-he="השב ל-Claude…"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mode-note" id="note" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="what">
+  <div class="wrap two">
+    <h2>מה התוסף עושה</h2>
+    <dl class="facts">
+      <div class="fact">
+        <dt>כל פסקה בכיוון שלה</dt>
+        <dd>
+          <p>פסקה בעברית נקראת מימין לשמאל, פסקה באנגלית משמאל לימין. נקודות, סוגריים ומילים באנגלית באמצע משפט נשארים במקום הנכון.</p>
+          <span class="sample">התקנתי את <span class="ltr">Node.js</span> והרצתי <code class="ltr">npm install</code> בלי שגיאות.</span>
+        </dd>
+      </div>
+      <div class="fact">
+        <dt>קוד ולוגים לא זזים</dt>
+        <dd><p>בלוקים של קוד, פלט של טרמינל ולוגים נשארים משמאל לימין, גם כשהם בתוך תשובה בעברית.</p></dd>
+      </div>
+      <div class="fact">
+        <dt>ממשק בעברית</dt>
+        <dd><p>כפתורים, תפריטים והגדרות מתורגמים לעברית, עם מילון של יותר מ-2,400 מחרוזות. מונחים שמוכרים באנגלית, כמו Commit ו-Branch, נשארים כמו שהם.</p></dd>
+      </div>
+      <div class="fact">
+        <dt>שלושה מצבי פריסה</dt>
+        <dd><p>מלאה הופכת את כל הממשק לימין. טקסט בלבד מסדר רק את כיוון הטקסט ומשאיר את המבנה כמו שהוא. כבויה משאירה את האתר כרגיל.</p></dd>
+      </div>
+      <div class="fact">
+        <dt>מותאם לך</dt>
+        <dd><p>אפשר להוסיף תרגומים משלך ו-CSS משלך, ולאסוף מחרוזות שעוד לא תורגמו כדי להשלים אותן.</p></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap two">
+    <h2>פרטיות</h2>
+    <div>
+      <p class="privacy">התוסף עובד רק ב-claude.ai ולא שולח שום מידע לשום מקום. ההגדרות נשמרות בדפדפן שלך.</p>
+      <p class="privacy-more">בקשת הרשת היחידה שלו היא קריאה של קובצי העיצוב של האתר עצמו, רק מ-claude.ai או מ-anthropic.com, בלי עוגיות. כך הוא יודע מה להפוך. הקוד פתוח, ואפשר לקרוא כל שורה בתוך ה-ZIP.</p>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>התקנה</h2>
+    <div class="tabs" role="tablist" aria-label="דרך ההתקנה">
+      <button type="button" role="tab" id="t-ext" aria-controls="p-ext" aria-selected="true">Chrome או Edge</button>
+      <button type="button" role="tab" id="t-tm" aria-controls="p-tm" aria-selected="false" tabindex="-1">Tampermonkey</button>
+    </div>
+
+    <div class="panel" id="p-ext" role="tabpanel" aria-labelledby="t-ext">
+      <ol class="steps">
+        <li><span>מורידים את <a href="downloads/Hebrew-Claude-extension-0.1.14.zip" download>קובץ ה-ZIP של התוסף</a> ופותחים אותו. בפנים יש תיקייה בשם <span class="ltr">extension</span>.</span></li>
+        <li><span>פותחים בדפדפן את דף התוספים: <kbd>chrome://extensions</kbd> בכרום, או <kbd>edge://extensions</kbd> באדג'.</span></li>
+        <li><span>מדליקים את <strong>מצב מפתח</strong> (Developer mode).</span></li>
+        <li><span>לוחצים על <strong>Load unpacked</strong> ובוחרים את התיקייה <span class="ltr">extension</span>.<span class="tip">הדפדפן טוען את התוסף מהתיקייה הזו, אז כדאי לשים אותה במקום קבוע ולא למחוק אותה.</span></span></li>
+        <li><span>פותחים את claude.ai, או מרעננים אותו אם הוא כבר פתוח. ההגדרות נמצאות בסמל של התוסף בסרגל הדפדפן.</span></li>
+      </ol>
+    </div>
+
+    <div class="panel" id="p-tm" role="tabpanel" aria-labelledby="t-tm" hidden>
+      <p class="panel-intro">אותו מנוע, כקובץ סקריפט אחד, למי שכבר משתמש ב-Tampermonkey. מיועד לכל דפדפן שיש בו Tampermonkey, כולל Firefox ו-Safari.</p>
+      <ol class="steps">
+        <li><span>מתקינים את Tampermonkey מחנות התוספים של הדפדפן.</span></li>
+        <li><span>בכרום ובאדג': בדף התוספים מדליקים <strong>מצב מפתח</strong>, ובפרטים של Tampermonkey מדליקים גם <strong>Allow User Scripts</strong> אם האפשרות מופיעה.</span></li>
+        <li><span>מורידים את <a href="downloads/hebrew-claude.user.js" download>קובץ הסקריפט</a>.</span></li>
+        <li><span>בלוח הבקרה של Tampermonkey בוחרים <strong>Utilities</strong> ואז <strong>Import from file</strong>, בוחרים את הקובץ ומאשרים <strong>Install</strong>.<span class="tip">אפשר גם לגרור את הקובץ לחלון הדפדפן.</span></span></li>
+        <li><span>מרעננים את claude.ai. ההגדרות נמצאות בתפריט של Tampermonkey, ב"הגדרות ואבחון".</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="settings">
+  <div class="wrap two">
+    <h2>ההגדרות</h2>
+    <dl class="settings">
+      <div><dt>פריסה</dt><dd>מלאה, טקסט בלבד או כבויה.</dd></div>
+      <div><dt>תרגום הממשק לעברית</dt><dd>אפשר לכבות ולהשאיר רק את סידור הכיוון.</dd></div>
+      <div><dt>תרגומים אישיים</dt><dd>שורה לכל תרגום, בצורה <span class="ltr">English text =&gt; עברית</span>.</dd></div>
+      <div><dt>CSS מותאם אישית</dt><dd>לשינויים קטנים במראה של האתר.</dd></div>
+      <div><dt>איסוף מחרוזות שלא תורגמו</dt><dd>סורק את הדף ומעתיק רשימה של מה שעוד חסר.</dd></div>
+      <div><dt>אבחון</dt><dd>מידע טכני שאפשר להעתיק כשמשהו לא עובד.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Hebrew-Claude 0.1.14, ברישיון MIT.</p>
+    <p>פרויקט עצמאי, לא קשור ל-Anthropic. Claude הוא סימן מסחרי של Anthropic.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var app = document.getElementById('app');
+  var note = document.getElementById('note');
+  var tr = document.getElementById('tr');
+  var buttons = document.querySelectorAll('.seg button');
+  var mode = 'full';
+  var notes = {
+    full: 'מלאה: כל הממשק עובר לימין, הרשימה בצד ימין, והטקסט מימין לשמאל. הקוד נשאר משמאל לימין.',
+    text: 'טקסט בלבד: המבנה של האתר נשאר כמו שהוא, וכל פסקה מקבלת את הכיוון שלה.',
+    off: 'כבויה: האתר כרגיל. שימו לב איך הנקודות והמילים באנגלית קופצות למקום הלא נכון.'
+  };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function labels() {
+    app.querySelectorAll('[data-en]').forEach(function (el) {
+      el.textContent = tr.checked ? el.dataset.he : el.dataset.en;
+    });
+  }
+  function apply(next) {
+    var side = app.querySelector('.side'), main = app.querySelector('.main');
+    var before = [side.getBoundingClientRect(), main.getBoundingClientRect()];
+    mode = next;
+    app.dir = mode === 'full' ? 'rtl' : 'ltr';
+    app.querySelectorAll('.t').forEach(function (p) { p.dir = mode === 'off' ? 'ltr' : 'auto'; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
+    note.textContent = notes[mode];
+    if (reduce.matches) return;
+    // slide the two panes from where they were to where they are now
+    [side, main].forEach(function (el, i) {
+      var after = el.getBoundingClientRect();
+      var dx = before[i].left - after.left;
+      if (!dx) return;
+      app.classList.remove('flipping');
+      el.style.transform = 'translateX(' + dx + 'px)';
+      el.getBoundingClientRect();
+      app.classList.add('flipping');
+      el.style.transform = '';
+    });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.mode); }); });
+  tr.addEventListener('change', labels);
+  labels();
+  apply('full');
+
+  // tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, n = null;
+      if (k === 'ArrowLeft') n = tabs[(i + 1) % tabs.length];
+      if (k === 'ArrowRight') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (n) { e.preventDefault(); select(n); n.focus(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

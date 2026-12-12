@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Hebrew-Claude</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<h1>Hebrew-Claude</h1>
+<p id="status" class="status">בודק…</p>
+<label class="field">פריסה
+  <select id="layout">
+    <option value="full">מלאה (היפוך הממשק)</option>
+    <option value="text">טקסט בלבד</option>
+    <option value="off">כבויה</option>
+  </select>
+</label>
+<label class="row"><input type="checkbox" id="translate"> תרגום הממשק לעברית</label>
+<label class="row"><input type="checkbox" id="learn"> איסוף מחרוזות שלא תורגמו</label>
+<div class="learn" id="learnBox">
+  <p class="hint" id="missingInfo"></p>
+  <div class="buttons"><button id="scan" type="button">סרוק את הדף עכשיו</button> <button id="copyMissing" type="button">העתק את הרשימה</button> <button id="clearMissing" type="button">נקה</button></div>
+</div>
+<details>
+  <summary>CSS מותאם אישית</summary>
+  <textarea id="customCss" dir="ltr" rows="5" spellcheck="false"></textarea>
+</details>
+<details>
+  <summary>תרגומים אישיים</summary>
+  <p class="hint">שורה לכל תרגום: <bdi dir="ltr">English text =&gt; עברית</bdi></p>
+  <textarea id="dictionary" rows="5" spellcheck="false"></textarea>
+</details>
+<details>
+  <summary>אבחון</summary>
+  <pre id="diag" dir="ltr"></pre>
+  <div class="buttons"><button id="copy" type="button">העתק אבחון</button></div>
+</details>
+<p class="hint">התוסף עובד רק ב-claude.ai. הגדרות נשמרות בחשבון הדפדפן שלך, ושום מידע לא נשלח לשום מקום.</p>
+<script src="popup.js"></script>
+</body>
+</html>
