@@ -28,7 +28,8 @@
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+@supports (overflow-x: clip) { html { overflow-x: clip; } }
 body {
   margin: 0;
   background: var(--paper);
@@ -67,7 +68,7 @@ h1 span { display: block; }
 .fine { margin: 1.25rem 0 0; font-size: .9rem; color: var(--sky); }
 
 /* ---------- live demo ---------- */
-.demo { position: relative; }
+.demo { position: relative; min-width: 0; }
 .switch {
   display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center;
   margin-bottom: 1rem; font-size: .95rem;
@@ -115,7 +116,7 @@ h1 span { display: block; }
   padding: .7rem .85rem; border-radius: 8px; margin: 0; overflow-x: auto; white-space: pre;
 }
 .code .c { color: #9fb0cf; }
-.tools { display: flex; gap: 1rem; color: var(--muted); font-size: .8rem; }
+.tools { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--muted); font-size: .8rem; }
 .composer { margin-top: auto; border: 1.5px solid var(--ink); border-radius: 10px; padding: .6rem .8rem; color: var(--muted); }
 
 /* the one orchestrated moment: the interface swaps sides */
@@ -155,7 +156,7 @@ h2 { font: 700 clamp(3rem, 6vw, 4.75rem)/.9 var(--display); margin: 0 0 2.5rem; 
 }
 .tabs button[aria-selected="true"] { background: var(--ink); color: var(--sheet); }
 .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 1.35rem; max-width: 62ch; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: baseline; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
 .steps li::before { content: counter(s); font: 700 2.6rem/1 var(--display); color: var(--blue); }
 .steps .tip { display: block; color: var(--muted); font-size: .95rem; margin-top: .25rem; }
 kbd, .ltr { direction: ltr; unicode-bidi: isolate; }
@@ -172,16 +173,20 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 footer p { margin: 0; }
 
 @media (max-width: 900px) {
-  .hero-grid, .two, .fact { grid-template-columns: 1fr; }
+  .hero-grid, .two, .fact { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { gap: 3rem; }
   .fact { gap: .6rem; }
-  .settings { grid-template-columns: 1fr; }
+  .settings { grid-template-columns: minmax(0, 1fr); }
   section { padding: 3.75rem 0; }
 }
 @media (max-width: 520px) {
   .wrap { width: calc(100% - 2rem); }
   .side { display: none; }
-  .window { box-shadow: 7px 7px 0 var(--ink); }
+  .window { box-shadow: 6px 6px 0 var(--ink); margin-inline-end: 6px; }
+  h1 { font-size: clamp(3.6rem, 19vw, 4.5rem); }
+  .lede { font-size: 1.15rem; }
+  .seg button { padding: .65rem .8rem; }
+  .main { padding: 1rem; }
 }
 </style>
 </head>

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>width check</title>
+<style>body{font:14px monospace;margin:8px}iframe{border:1px solid #888;height:700px;vertical-align:top;margin:4px}</style>
+<pre id="out">checking...</pre>
+<div id="f"></div>
+<script>
+const widths=[360,375,412];const out=document.getElementById('out');const res=[];let left=widths.length;
+widths.forEach(w=>{const f=document.createElement('iframe');f.width=w;f.src='index.html?'+Date.now();document.getElementById('f').appendChild(f);
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument;const vw=d.documentElement.clientWidth;const bad=[];
+d.querySelectorAll('body *').forEach(el=>{const r=el.getBoundingClientRect();if(r.width&&(r.right>vw+0.5||r.left<-0.5)){if(!el.closest('.code'))bad.push((el.className||el.tagName)+' L'+Math.round(r.left)+' R'+Math.round(r.right));}});
+res.push(w+'px: viewport '+vw+', scrollWidth html '+d.documentElement.scrollWidth+' body '+d.body.scrollWidth+', overflow els: '+(bad.length?bad.slice(0,12).join(' | '):'NONE'));
+if(--left===0)out.textContent=res.join('\n');},1500);});
+</script>
