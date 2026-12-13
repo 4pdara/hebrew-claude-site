@@ -66,6 +66,9 @@ h1 span { display: block; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn-quiet { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .fine { margin: 1.25rem 0 0; font-size: .9rem; color: var(--sky); }
+.count { margin: 1rem 0 0; display: flex; align-items: baseline; gap: .55rem; font-size: 1rem; }
+.count[hidden] { display: none; }
+.count strong { font: 700 2.6rem/1 var(--display); color: var(--marker); letter-spacing: .01em; }
 
 /* ---------- live demo ---------- */
 .demo { position: relative; min-width: 0; }
@@ -207,6 +210,7 @@ footer p { margin: 0; }
           <a class="btn-quiet" href="#install">איך מתקינים</a>
         </div>
         <p class="fine">גרסה 0.1.14, קובץ ZIP של 66KB, ל-Chrome, ל-Edge ולשאר דפדפני Chromium. חינם.</p>
+        <p class="count" id="dl-count" hidden aria-live="polite"><strong id="dl-total"></strong> <span id="dl-label">הורדות עד עכשיו</span></p>
       </div>
 
       <div class="demo">
@@ -406,6 +410,36 @@ footer p { margin: 0; }
       if (n) { e.preventDefault(); select(n); n.focus(); }
     });
   });
+})();
+/* download counter: counts clicks on both download links, shows the total */
+(function () {
+  var API = 'https://hebrew-claude-counter.vercel.app/api/counter';
+  var box = document.getElementById('dl-count');
+  var num = document.getElementById('dl-total');
+  var label = document.getElementById('dl-label');
+  function show(d) {
+    if (!d || typeof d.total !== 'number' || d.total < 1) return;
+    num.textContent = d.total.toLocaleString('he-IL');
+    label.textContent = d.total === 1 ? 'הורדה עד עכשיו' : 'הורדות עד עכשיו';
+    box.hidden = false;
+  }
+  function load() {
+    fetch(API, { mode: 'cors' }).then(function (r) { return r.ok ? r.json() : null; }).then(show).catch(function () {});
+  }
+  function hit(item) {
+    var key = 'hc-dl-' + item, now = Date.now();
+    try { if (now - Number(localStorage.getItem(key) || 0) < 10 * 60 * 1000) return; localStorage.setItem(key, String(now)); } catch (e) {}
+    fetch(API + '?item=' + item, { method: 'POST', mode: 'cors', keepalive: true })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(show).catch(function () {});
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (/\.zip$/.test(h)) hit('extension');
+    else if (/\.user\.js$/.test(h)) hit('userscript');
+  });
+  load();
 })();
 </script>
 </body>
